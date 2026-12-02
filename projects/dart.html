@@ -91,11 +91,7 @@
                 <br>
                 <p>One of my design ideas with DART is that I wanted to avoid the use of existing infrastructure when at all possible, this means I needed a way to communicate with the nodes without using something like Wi-Fi or cellular, the somewhat obvious choice for this is LoRa, with the downside being the extremely low bandwidth of a LoRa link, (around 120 B/s at higher spreading factors) so the entire system is made to limit the amount of data sent over the wire. Collect requests going out specify the frequency, bandwidth, window time, and global second + sample offset, so the nodes only return the minimum amount of raw IQ required.</p>
                 <br>
-                <p>Originally the IQ was sent as int16, which turned out to be really wasteful. The RTL-SDR only gives 8 bits to start with, and filtering and decimating by 16 only buys you around 2 more bits of real dynamic range, so most of those 16 bits were just rounding noise. Even worse because noise is extremely hard to compress zstd was only getting the data down to around 66–89% of its original size.</p>
-                <br>
-                <p>Now the IQ goes out as int8, rescaled for every window, then compressed with zstd. The scale is set so the noise floor sits at 4 LSB, which only adds about 0.02 dB of noise, and the step is never allowed to let a strong signal clip: if the peak would go past 63 LSB, the step gets bumped up. The step is sent along with the data so main can rebuild the exact values. For a 10 ms, 150 kHz window this took a reply from around 4.2–5.6 KB down to 1.3–2.5 KB, about 2.5–3x smaller.</p>
-                <br>
-                <p>Even with these improvements sending raw IQ over a slow Reticulum link still takes a while, around 10 seconds per node. Unfortunately this is just a limit of the infrastructure but it is more than good enough for my own use cases.</p>
+                <p>Even with compression sending raw IQ over a slow Reticulum link still takes a while, around 10 seconds per node. Unfortunately this is just a limit of the infrastructure but it is more than good enough for my own use cases.</p>
                 <br>
                 <h2 id="node-hardware" class="text-xl font-bold mt-4">Node hardware</h2>
                 <br>
