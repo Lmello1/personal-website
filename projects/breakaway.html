@@ -3,67 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Breakaway Project - Landon Mello</title>
-    <meta name="description" content="Breakaway - A custom electronics project." />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="../css.css">
+    <title>Breakaway Cards - Landon Mello</title>
+    <meta name="description" content="Breakaway Cards - 3D printed security cards that snap apart to reveal an index card sealed inside." />
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
-        </div>        
+        </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">PROJECTS</a>
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono text-center">
-                <h2 id="breakaway-security-cards">Breakaway security cards</h2>
-                <p>If you have ever seen movies that show nuclear launches than you have probably already seen these!<br>
-                <center>
-                <iframe src="https://www.youtube.com/embed/8-T_uhQ0iE4?start=207" width="90%" height="250">  &#10;</iframe>
-                </center>
-                <p>These are the cards that snap apart to reveal the protected launch codes inside. What was surprising to me is how little info there is about them online! The closest name for these cards I could find was the one used for presidential launch codes commonly called "the biscuit". I eventually decided that the term "Breakaway" was fitting.</p>
+            <div class="p-2 bg-black text-white text-center">
                 <br>
-                <p>The key part of these is the ability for 3d printers to stop mid print. allowing the placement of an index card into the middle of the print, and than allowing the printer to print over the card and complete the print. The result is a fully encased 3d printed structure with the index card inside. The only way to view the information on that card is to break away the 3d printed shell.</p>
+                <h2 class="text-2xl font-bold">BREAKAWAY CARDS</h2>
+                <p class="text-sm text-gray-300">3D printed break apart security cards</p>
                 <br>
-                <p>The CAD model is very simple. Just the outside shape with a cavity for the index cards in the middle. There is also a score on both sides of the model to make sure it snaps perfectly in half.</p>
+                <p>If you have ever seen a movie that shows a nuclear launch, then you have probably already seen these!</p>
                 <br>
-                <li>I needed a way to only print the top and bottom layer on the inside in one direction</li>
-                </ul>
-                <p>The strength of 3d prints depends a LOT on the direction the material is extruded in. When you try to break a 3d print against the layer lines you very quickly find out that PLA can be quite strong! Because FDM 3d printing works by layering extruded plastic on top of each other there is always a weak spot formed when a new hot layer is added to an already cooled layer. Here was my first attempt with layer lines running the wrong way and a way too thick outer shell.</p>
-                <br>
-                <center>
-                <div class="image-container">
-                    <img src="../img/Breakaway-card-fail-compressed.jpg" alt="failed breakaway" width="50%">
-                    <div class="image-caption">Failed breakaway attempt</div>
+                <div class="flex justify-center">
+                    <iframe src="https://www.youtube.com/embed/8-T_uhQ0iE4?start=207" width="90%" height="250"></iframe>
                 </div>
-                </center>
-                <p>After a quick redesign and some digging around in the slicer settings I found a way to dictate the direction that these layer lines were printed in. After starting the print of  another slimmed down model taking care to make sure the score line is in the same orientation of the layer lines (snapping with the "grain" of the 3d print). Once the printer finished the walls of the inner cavity I was able to simply slide the index card in and let the printer continue the print.</p>
-                <center>
-                <div class="image-container">
-                    <img src="../img/Breakaway-card-print-compressed.jpg" alt="index card in printer" width="50%">
-                    <div class="image-caption">Index card in printer</div>
+                <br>
+                <p>These are the cards that snap apart to reveal the protected launch codes inside. What surprised me is how little info there is about them online! The closest name I could find was the one used for presidential launch codes, commonly called "the biscuit". I eventually decided that the term "Breakaway" was fitting.</p>
+                <br>
+                <p>The key to these is the ability for 3D printers to pause mid print, allowing an index card to be placed in the middle of the print, and then letting the printer print over the card and finish. The result is a fully encased 3D printed shell with the index card inside. The only way to read the information on the card is to break away the 3D printed shell.</p>
+                <br>
+                <p>The CAD model is very simple: just the outside shape with a cavity for the index card in the middle. There is also a score on both sides of the model to make sure it snaps cleanly in half. The tricky part was that I needed a way to print the top and bottom layers on the inside in only one direction.</p>
+                <br>
+                <p>The strength of a 3D print depends a LOT on the direction the material is extruded in. When you try to break a 3D print against the layer lines, you very quickly find out that PLA can be quite strong! Because FDM 3D printing works by stacking layers of extruded plastic, there is always a weak spot where a new hot layer is added to an already cooled one. Here was my first attempt, with the layer lines running the wrong way and a way too thick outer shell.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl">
+                        <div class="image-container">
+                            <img src="../img/web/Breakaway-card-fail-compressed.webp" alt="Failed breakaway card attempt" class="w-full object-contain" width="1600" height="1196" decoding="async">
+                            <div class="image-caption">Failed breakaway attempt</div>
+                        </div>
+                    </div>
                 </div>
-                </center>
-                <p>And this version finally did it! I could spend more time tweaking the CAD model and slicer settings to get a better break, I think this works just fine for my own use. I do not have anything as important as nuclear launch codes to secure in here however I do plan to use them as creative holders for one time use 2fa passwords! It could also make for a very special card if it could survive in the mail.</p>
-                <center>
-                <iframe src="../img/Breakaway-card-compressed.mp4" width="90%" height="250">  &#10;</iframe>
-                </center>
+                <br>
+                <p>After a quick redesign and some digging around in the slicer settings, I found a way to control the direction the layer lines were printed in. I started another print of a slimmed down model, making sure the score line ran in the same direction as the layer lines (snapping with the "grain" of the print). Once the printer finished the walls of the inner cavity, I was able to simply slide the index card in and let the printer continue.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl">
+                        <div class="image-container">
+                            <img src="../img/web/Breakaway-card-print-compressed.webp" alt="Index card placed in the paused print" class="w-full object-contain" width="1600" height="1200" loading="lazy" decoding="async">
+                            <div class="image-caption">Index card in printer</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>And this version finally did it! I could spend more time tweaking the CAD model and slicer settings to get a cleaner break, but I think this works just fine for my own use. I do not have anything as important as nuclear launch codes to secure, but I do plan to use them as creative holders for one time use 2FA codes! It could also make for a very special card, if it could survive the mail.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <video controls playsinline preload="metadata" class="w-full">
+                            <source src="../img/web/Breakaway-card.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
             </div>
           </div>
         </div>

@@ -5,100 +5,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects - Landon Mello</title>
     <meta name="description" content="Engineering and electronics projects by Landon Mello, including coilguns, satellite receivers, and more." />
-    <script src="indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="css.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white  border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white  border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white  border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
-        </div>        
+        </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center" aria-current="page">PROJECTS</a>
+            <a href="index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center" aria-current="page">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white  text-center">
+            <div class="p-2 bg-black text-white text-center">
               <br>
               <div class="flex flex-wrap justify-center gap-4">
-                <a href="projects/dart" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/DART-node.jpg" alt="DART distributed RF tracker node" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/dart" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/thumb/NodeandDisconewithDecoration.webp" alt="DART node and discone antenna on a mast, festively decorated" class="w-5/6 h-45 object-cover border-2 border-white" width="480" height="640" decoding="async">
                     <h2 class="text-lg font-bold mt-2">DART</h2>
                     <p class="text-sm text-center">Distributed Aperture RF Tracker [WIP]</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/stingray" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/STINGRAY_Open.JPG" alt="STINGRAY module open" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/stingray" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/thumb/STINGRAY_Open.webp" alt="STINGRAY module open" class="w-5/6 h-45 object-cover border-2 border-white" width="480" height="640" decoding="async">
                     <h2 class="text-lg font-bold mt-2">STINGRAY</h2>
                     <p class="text-sm text-center">18650 based portable power solution</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/placeholder" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/" alt="ARCHER rocket" class="w-5/6 h-45 object-cover border-2 border-white">
+                <!-- ARCHER hidden for now
+                <a href="projects/placeholder" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <div class="w-5/6 h-45 border-2 border-white flex items-center justify-center text-sm text-gray-400" role="img" aria-label="ARCHER rocket">PHOTO COMING SOON</div>
                     <h2 class="text-lg font-bold mt-2">ARCHER</h2>
                     <p class="text-sm text-center">Tube Launched Discarding Sabot Actively Fin Stabilized model rocket</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/MRMT-PSU" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/MRMT-2U-PSU-RENDER.JPG" alt="MRMT Power Supply PCB" class="w-5/6 h-45 object-cover border-2 border-white">
+                -->
+
+                <a href="projects/MRMT-PSU" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/MRMT-2U-PSU-RENDER.JPG" alt="MRMT Power Supply PCB" class="w-5/6 h-45 object-cover border-2 border-white" width="633" height="576" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">MRMT PSU Module</h2>
-                    <p class="text-sm text-center">Adaptable AC/DC Power Supply for the MRMT system</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <p class="text-sm text-center">Adaptable DC/DC Power Supply for the MRMT system</p>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/mrmt" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/MRMT-10U-DESK.JPG" alt="10U MRMT desk unit" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/mrmt" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/MRMT-10U-DESK.JPG" alt="10U MRMT desk unit" class="w-5/6 h-45 object-cover border-2 border-white" width="696" height="751" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">Rack Mount Standard</h2>
-                    <p class="text-sm text-center">A connection standard for High Speed rack mount devices.</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <p class="text-sm text-center">Connection standard for high speed rack mount devices</p>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/placeholder" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/Coilgun-complete-overhead-compressed.jpg" alt="Electromagnetic Coilgun" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/placeholder" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/thumb/Coilgun-complete-overhead-compressed.webp" alt="Electromagnetic Coilgun" class="w-5/6 h-45 object-cover border-2 border-white" width="480" height="640" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">Coilgun</h2>
                     <p class="text-sm text-center">Multi-stage high-voltage coilgun using IGBTs.</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/alucard" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/ALU-RT-PCBFRONT.png" alt="NOAA Satellite Receiver" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/alucard" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/thumb/bytecard.webp" alt="BYTECARD 8-bit ALU PCB" class="w-5/6 h-45 object-cover border-2 border-white" width="680" height="667" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">BYTECARD</h2>
                     <p class="text-sm text-center">Pocket Sized logic gate 8 bit ALU</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/placeholder" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/SDR_Workstation_overview.JPG" alt="IMAGE COMING SOON" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/placeholder" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/SDR_Workstation_overview.JPG" alt="Modular SDR workstation in a Pelican-style case" class="w-5/6 h-45 object-cover border-2 border-white" width="1042" height="845" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">Modular SDR workstation</h2>
                     <p class="text-sm text-center">Pelican case style cyberdeck for SDR applications</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/breakaway" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/Breakaway-card-complete-compressed.jpg" alt="Electromagnetic Coilgun" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/breakaway" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/thumb/Breakaway-card-complete-compressed.webp" alt="Completed 3D printed breakaway card" class="w-5/6 h-45 object-cover border-2 border-white" width="640" height="480" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">Breakaway Cards</h2>
                     <p class="text-sm text-center">3D Printed Break Apart security cards</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/goes" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/GOES-finished-storm-compressed.jpg" alt="NOAA Satellite Receiver" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/goes" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/thumb/GOES-finished-storm-compressed.webp" alt="GOES satellite receiver dish during a storm" class="w-5/6 h-45 object-cover border-2 border-white" width="480" height="640" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">GOES Receiver</h2>
                     <p class="text-sm text-center">Real-time weather satellite downlink using SDR</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
-                <a href="projects/pcb-business-card" class="project-card w-65 h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
-                    <img src="img/PCB-progmount-smile-compressed.jpg" alt="IMAGE COMING SOON" class="w-5/6 h-45 object-cover border-2 border-white">
+                <a href="projects/pcb-business-card" class="project-card h-80 border-4 border-black bg-black text-white flex flex-col items-center p-2">
+                    <img src="img/PCB-progmount-smile-compressed.jpg" alt="PCB business card" class="w-5/6 h-45 object-cover border-2 border-white" width="1046" height="779" loading="lazy" decoding="async">
                     <h2 class="text-lg font-bold mt-2">First PCB Business Card</h2>
-                    <p class="text-sm text-center">My first attempt at a affordable PCB Business Card.</p>
-                    <span class="project-link mt-auto text-blue-400 hover:text-[#ef6300]">View Project →</span>
+                    <p class="text-sm text-center">My first attempt at an affordable PCB business card.</p>
+                    <span class="project-link mt-auto text-blue-400">View Project →</span>
                 </a>
               </div>
               <br>

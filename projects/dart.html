@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DART - Landon Mello</title>
+    <meta name="description" content="DART: a low cost distributed TDOA radio direction finding system built on RTL-SDRs, GPS PPS timing, and LoRa." />
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  </head>
+  <body class="bg-black">
+    <header class="flex flex-col items-center mt-4">
+        <div class="relative w-full flex justify-center mt-4">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
+                <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
+                <p class="text-xl font-bold text-white">Mechanical Engineer</p>
+            </div>
+            <nav class="absolute right-0 md:right-1/5 top-1/2 -translate-y-1/2 flex flex-col items-center space-y-0 ml-4">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            </nav>
+        </div>
+        <nav class="mt-4 flex justify-center" aria-label="Main navigation">
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
+        </nav>
+    </header>
+    <center>
+        <br>
+        <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
+          <div class="p-1 border-4 border-black">
+            <div class="p-2 bg-black text-white text-center">
+                <br>
+                <h2 class="text-2xl font-bold">DART</h2>
+                <p class="text-sm text-gray-300">Distributed Aperture RF Tracker</p>
+                <br>
+                <p>I have always been interested in radio direction finding, but with most advanced RFDF products being prohibitively expensive, it always seemed out of reach for me. Then I came across another open source project (<a href="https://panoradio-sdr.de/tdoa-transmitter-localization-with-rtl-sdrs/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">https://panoradio-sdr.de/tdoa-transmitter-localization-with-rtl-sdrs/</a>) which got me thinking, if I could figure out a way to get a synchronized clock on distributed RTL-SDR dongles I would be able to do successful TDOA RFDF without the need for a known transmitter. This increases the capability of a system immensely by allowing the system to maintain timing lock without needing to tune to a known transmitter making the collection of bursty signals significantly easier.</p>
+                <br>
+                <p>TDOA (time difference of arrival) works off a pretty simple idea. Radio travels at the speed of light, so a signal reaches a receiver that's closer a tiny bit before one that's farther away. If two receivers hear the same signal and you know <strong>exactly</strong> when each one heard it, the difference in arrival time tells you the difference in distance to the transmitter. That doesn't give you a single point, it gives you a curve where the transmitter could be. Add a third receiver and you get another curve, and at the point they cross is your transmitter!</p>
+                <br>
+                <p>The catch is the timing. Light covers about 30 cm every nanosecond, so 1 µs of clock error is already around 300 m of position error. Every receiver needs to agree on what time it is down to tens of nanoseconds, and that's the hard part, especially on cheap hardware. With expensive SDRs they often allow for a direct GPS CLK in to discipline the internal oscillator, however RTL-SDRs don’t<sup>1</sup>. To get around this, I decided to try and inject the GPS PPS (Pulse Per Second) signal directly into the RF path, while this might sound stupid, it has some advantages. First by using PPS instead of some GPS derived clock it allows for the use of extremely cheap GPS modules, in addition by injecting directly into the RF path it avoids any oddities in the async USB data transfer process.</p>
+                <br>
+                <p class="text-sm text-gray-300"><sup>1</sup> (side note, while the v3 and up modules do have clk in, it requires a 2.4 MHz signal and has some other limitations)</p>
+                <br>
+                <p>Due to how critical an accurate clock is for TDOA. A lot of the beginning dev time for this project revolved around testing this PPS injection pipeline and getting it as accurate as possible.</p>
+                <br>
+                <h2 id="gps-timing-rf-path-struggles" class="text-xl font-bold mt-4">GPS timing RF path struggles</h2>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code> ┌──────────────┐
+ │              │
+ │ Wideband     ├──────────────────────────────────┐
+ │ Discone      │                                  │
+ └──────────────┘                                  │
+                                                   │
+                                                   │
+                                                   ▼
+ ┌──────────────┐                           ┌──────────────┐       ┌──────────────┐
+ │              │                           │              │       │              │
+ │ 1pps GPS CLK ├────{-60dB Attenuation}───►│ Resistive    ├──────►│ RTL-SDR v3   │
+ │              │                           │ Combiner     │       │              │
+ └──────────────┘                           └──────────────┘       └──────────────┘</code></pre>
+</div>
+                <br>
+                <p>Getting the GPS PPS signal into the IQ stream took some thought, the PPS pin runs on a 3.3V logic level, which is huge for RF standards (around +23 dBm into 50 Ω, while the RTL-SDR frontend is only rated for +10 dBm). The solution for this is an attenuator on the PPS line before the resistive combiner: about 59 dB of resistive pad plus the combiner's 6 dB puts the pulse at roughly −42 dBm at the SDR, well clear of the frontend limit while still sticking far above the noise. The level does matter though. The timestamp is taken where the pulse first reaches 50% of its peak, interpolated between samples, so if the peak clips and flattens out that 50% point moves, and with it the timestamp.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <img src="../img/web/main-gps-test.webp" alt="Laptop running GPS software beside an RTL-SDR, PPS injector board and GPS module during bench testing" class="w-full object-contain" width="1600" height="1200" loading="lazy" decoding="async">
+                            <div class="image-caption">GPS PPS injection <s>bench</s> bed test</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <img src="../img/web/power_envelope.webp" alt="power envelope" class="w-full object-contain" width="2100" height="1050" decoding="async">
+                            <div class="image-caption">5 Second Timing Sample with Pulse Shape</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>Software on each node keeps a rolling 30 second buffer of IQ while time stamping every PPS pulse, the end result is an extremely accurate shared clock across multiple independent nodes, allowing for TDOA on 30 dollar SDRs without needing a reference transmitter! The one catch is that the click fades out above about 100 MHz. So when listening above 70 MHz, each station hops down to 70 MHz every 30 seconds or so (randomized by ±10 s), catches a single click, and hops back, keeping time in between from its measured sample rate.</p>
+                <br>
+                <h2 id="getting-data-back-without-any-infrastructure" class="text-xl font-bold mt-4">Getting data back without any infrastructure</h2>
+                <br>
+                <p>One of my design ideas with DART is that I wanted to avoid the use of existing infrastructure when at all possible, this means I needed a way to communicate with the nodes without using something like Wi-Fi or cellular, the somewhat obvious choice for this is LoRa, with the downside being the extremely low bandwidth of a LoRa link, (around 120 B/s at higher spreading factors) so the entire system is made to limit the amount of data sent over the wire. Collect requests going out specify the frequency, bandwidth, window time, and global second + sample offset, so the nodes only return the minimum amount of raw IQ required.</p>
+                <br>
+                <p>Originally the IQ was sent as int16, which turned out to be really wasteful. The RTL-SDR only gives 8 bits to start with, and filtering and decimating by 16 only buys you around 2 more bits of real dynamic range, so most of those 16 bits were just rounding noise. Even worse because noise is extremely hard to compress zstd was only getting the data down to around 66–89% of its original size.</p>
+                <br>
+                <p>Now the IQ goes out as int8, rescaled for every window, then compressed with zstd. The scale is set so the noise floor sits at 4 LSB, which only adds about 0.02 dB of noise, and the step is never allowed to let a strong signal clip: if the peak would go past 63 LSB, the step gets bumped up. The step is sent along with the data so main can rebuild the exact values. For a 10 ms, 150 kHz window this took a reply from around 4.2–5.6 KB down to 1.3–2.5 KB, about 2.5–3x smaller.</p>
+                <br>
+                <p>Even with these improvements sending raw IQ over a slow Reticulum link still takes a while, around 10 seconds per node. Unfortunately this is just a limit of the infrastructure but it is more than good enough for my own use cases.</p>
+                <br>
+                <h2 id="node-hardware" class="text-xl font-bold mt-4">Node hardware</h2>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-md w-full">
+                        <div class="image-container">
+                            <img src="../img/web/DARTinternal.webp" alt="Inside a DART node, showing the RTL-SDR, Raspberry Pi and Pi hat" class="w-full object-contain" width="1200" height="1600" loading="lazy" decoding="async">
+                            <div class="image-caption">Inside a DART node</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="flex justify-center overflow-x-auto">
+<table class="border-collapse border border-gray-500 text-sm">
+<thead><tr><th class="border border-gray-500 px-3 py-1 text-left">Part</th><th class="border border-gray-500 px-3 py-1 text-left">Cost</th></tr></thead>
+<tbody>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">RTL-SDR Blog V3</td><td class="border border-gray-500 px-3 py-1 text-left">$34.95</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Heltec WiFi LoRa 32 V3 (RNode)</td><td class="border border-gray-500 px-3 py-1 text-left">$29.97</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Raspberry Pi 3 A+</td><td class="border border-gray-500 px-3 py-1 text-left">$25.00</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Wideband Discone antenna</td><td class="border border-gray-500 px-3 py-1 text-left">$10</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Tripod (6.5 ft light stand)</td><td class="border border-gray-500 px-3 py-1 text-left">$14.90</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">GPS module (NEO-M8N clone)</td><td class="border border-gray-500 px-3 py-1 text-left">$14.00</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Attenuator &amp; Resistive Combiner PCB</td><td class="border border-gray-500 px-3 py-1 text-left">$6.00</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">PI Breakout Board PCB</td><td class="border border-gray-500 px-3 py-1 text-left">$11.42</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">microSD card</td><td class="border border-gray-500 px-3 py-1 text-left">$8.00</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">XT60 panel connector</td><td class="border border-gray-500 px-3 py-1 text-left">$0.80</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Battery</td><td class="border border-gray-500 px-3 py-1 text-left">$22.50</td></tr>
+<tr><td class="border border-gray-500 px-3 py-1 text-left">Total (priced parts)</td><td class="border border-gray-500 px-3 py-1 text-left">~$176.68</td></tr>
+</tbody>
+</table>
+</div>
+                <br>
+                <p>Each node runs on a Raspberry Pi 3 A+ giving a whopping 512 MB of RAM to play with! (This is the main limiting factor for DVR length! A rolling 30 second buffer of IQ already takes up around 300 MB) However they are only 25 bucks, which with the current price of compute hardware is hard to beat! Each node also has a Heltec V3 running RNode for comms along with an RTL-SDR v3 and a GT-U7 (Chinese NEO-M8N GPS clone)</p>
+                <br>
+                <p>A custom Pi Hat PCB provides a 5V 3A power supply, battery ADC, and an environmental sensor, and was one of the more complicated pieces of hardware for this project. For the power supply it was essential to design around low EMF, given that it would be right next to the recording SDR, and efficiency due to the battery powered deployable nature of the project.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <img src="../img/web/DARTPiBreakoutonPi.webp" alt="Custom DART Pi hat mounted on a Raspberry Pi 3 A+" class="w-full object-contain" width="1600" height="1200" loading="lazy" decoding="async">
+                            <div class="image-caption">Custom Pi hat mounted on the Raspberry Pi</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <a href="../img/DART-Pi-Hat-schematic.pdf" target="_blank" rel="noopener noreferrer">
+                                <img src="../img/web/DART-Pi-Hat-schematic.webp" alt="Schematic of the DART Pi PSU and breakout hat" class="w-full object-contain" width="2000" height="1415" loading="lazy" decoding="async">
+                            </a>
+                            <div class="image-caption">Pi PSU &amp; Breakout Hat schematic (click for full PDF)</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>On the topic of battery power, the nodes can take anywhere from 8 to 17V, meaning they can run on either the 18650 packs from my existing <a href="stingray" class="text-blue-400 hover:text-[#ef6300]">STINGRAY</a> project or from custom 4S LiFePO4 batteries made specifically for this project.</p>
+                <br>
+                <h2 id="enclosure-antenna" class="text-xl font-bold mt-4">Enclosure &amp; Antenna</h2>
+                <br>
+                <p>Each node has a 3D printed case designed for outdoor use with all the I/O at the base for water resistance. Between the SDR, LoRa transceiver, and the Pi the insides tend to get toasty, so a big focus on the case was maximizing airflow while still providing some protection from the elements.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-md w-full">
+                        <div class="image-container">
+                            <img src="../img/web/NodeonStand.webp" alt="DART node in its 3D printed enclosure on a stand" class="w-full object-contain" width="1200" height="1600" loading="lazy" decoding="async">
+                            <div class="image-caption">Node in its 3D printed enclosure</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>The antenna for the nodes was talked about in a previous blog post <a href="../blog/discone-antenna" class="text-blue-400 hover:text-[#ef6300]">HERE</a> but is a wideband discone made for between 150 to 1600 MHz with the express goal of being as low cost as possible.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-md w-full">
+                        <div class="image-container">
+                            <img src="../img/web/NodeandDisconewithDecoration.webp" alt="DART node and discone antenna on a mast, decorated with tinsel" class="w-full object-contain" width="1200" height="1600" loading="lazy" decoding="async">
+                            <div class="image-caption">Node and discone antenna, festively decorated</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <h2 id="main-hardware" class="text-xl font-bold mt-4">Main hardware</h2>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <img src="../img/web/DARTlorarangetest.webp" alt="Laptop running DART on a hilltop during a LoRa range test" class="w-full object-contain" width="1600" height="1201" loading="lazy" decoding="async">
+                            <div class="image-caption">LoRa range test</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>The hardware for the main operating station is split into two. The first is an identical RF chain to the nodes, Wideband discone to resistive combiner to an RTL-SDR on the laptop. This allows main to be used as its own TDOA source for solutions meaning at minimum only 2 nodes are required to get a location fix.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <img src="../img/web/main-gps-pps-combiner.webp" alt="Main station GPS module and PPS injector board with combiner and 60 dB attenuator in a 3D printed enclosure" class="w-full object-contain" width="1600" height="1200" loading="lazy" decoding="async">
+                            <div class="image-caption">Main's GPS + PPS combiner</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>The second part of the hardware is another RTL-SDR attached to a simple wideband antenna that feeds the <a class="text-blue-400 cursor-not-allowed" aria-disabled="true" title="Coming soon">survey and classifier program</a> <span class="text-xs text-gray-400">[coming soon]</span>, two RF paths are used here to both keep the TDOA path the same as that on the nodes and allow the survey program to have full control to sweep and dwell on its own schedule.</p>
+                <br>
+                <h2 id="main-software" class="text-xl font-bold mt-4">Main software</h2>
+                <br>
+                <p>Main runs on the operator laptop and is the brain of the whole system. It holds the GPS timing lock on its own dongle, keeps its own IQ ring buffer like the nodes do, and shows a waterfall of the operator band so you can actually see what's going on.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="image-container">
+                            <a href="../img/web/main-software.webp" target="_blank" rel="noopener noreferrer">
+                                <img src="../img/web/main-software.webp" alt="DART main station software showing node status, waterfall, TDOA results and survey panel" class="w-full object-contain" width="1879" height="935" loading="lazy" decoding="async">
+                            </a>
+                            <div class="image-caption">Main station software (click for full size)</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <p>When something interesting shows up, either on the waterfall, from main's burst detector, or from a survey event, clicking it sets up a collect. Main sends the time window and frequency out over LoRa, each node pulls that slice of iq out of its 30 second buffer, compresses it, and sends it back.</p>
+                <br>
+                <p>Once the IQ is back, main cross-correlates every pair of stations to get the time differences, using the PPS timestamps to line everything up on the same clock.</p>
+                <br>
+                <h2 id="results" class="text-xl font-bold mt-4">Preliminary Results</h2>
+                <br>
+                <p>From bench testing listening to a 90.1 MHz FM broadcast station with the two stations about 6 m apart. Over 18 collects, the timing error between the stations came out to 306 ns rms, which is about 92 m of range difference error. My goal for the system is anything under 300 m, so this is already well inside it. The PPS edges themselves are timed to about 53–60 ns rms from expected. Overall I am extremely satisfied with the result given the extremly low cost hardware. </p>
+                <br>
+                <h2 id="status" class="text-xl font-bold mt-4">Status</h2>
+                <br>
+                <p>DART is still a work in progress. A follow-up page covering the software and results is coming soon.</p>
+                <br>
+            </div>
+          </div>
+        </div>
+    </center>
+  </body>
+</html>

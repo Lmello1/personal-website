@@ -3,24 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OSINT Challenge #032</title>
+    <title>OSINT Challenge #032 - Landon Mello</title>
     <meta name="description" content="My solution to Sofia's OSINT Challenge #032" />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="/css.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
-        </div>        
+        </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
             <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] transition text-center">HOME</a>
             <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] transition text-center">BLOG</a>
@@ -31,14 +32,13 @@
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono text-center">
-                <h2>OSINT Challenge #032</h2>
-                <p class="text-sm text-gray-300 mb-4">9/4/2025</p>
+            <div class="p-2 bg-black text-white text-center">
                 <br>
-                
+                <h2 class="text-2xl font-bold">OSINT Challenge #032</h2>
+                <p class="text-sm text-gray-300 mb-4">Published: 9/4/2025</p>
+                <br>
                 <p>It is always a good day when Sofia posts another OSINT challenge to <a href="https://gralhix.com/list-of-osint-exercises/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">gralhix.com</a>! This one did not give you much to work with, just a 32 second video of a news broadcast being played on a public TV of some kind. We are asked to find both the exact date and time when the video was recorded, and identify the airport and terminal where the TV screen was located.</p>
                 <br>
-                
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
                         <iframe width="100%" height="315" src="https://www.youtube.com/embed/rK9k2Cfe8wo" title="OSINT Challenge #032" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -46,59 +46,57 @@
                     </div>
                 </div>
                 <br>
-                
-                <h2 id="the-challenge" class="text-center">The Challenge</h2>
+                <h2 id="the-challenge" class="text-xl font-bold mt-4">The Challenge</h2>
                 <br>
                 <p>The challenge presented two specific tasks:</p>
                 <br>
                 <p><strong>a)</strong> Determine the exact date and time when the video was recorded.</p>
                 <p><strong>b)</strong> Identify the airport and the terminal where the TV screen was located.</p>
                 <br>
-                
-                <h2 id="step-one" class="text-center">Step One: Identifying the Date</h2>
+                <h2 id="step-one" class="text-xl font-bold mt-4">Step One: Identifying the Date</h2>
                 <br>
-                <p>The first thing that jumped out to me was the Hindi language, this immediately pointed to India as a country of interest. Using Google Translate I was able to get the station name fairly quickly, "TV9 Bharatvarsh" is a relatively new broadcasting company, but has quickly spread to be one of the most popular in India. One nice thing is they have an extremely active YouTube channel, posting seemingly all of their content to it!</p>
+                <p>The first thing that jumped out to me was the Hindi language, which immediately pointed to India as a country of interest. Using Google Translate, I was able to get the station name fairly quickly. "TV9 Bharatvarsh" is a relatively new broadcasting company, but has quickly grown to be one of the most popular in India. One nice thing is they have an extremely active YouTube channel, posting seemingly all of their content to it!</p>
                 <br>
                 <p>After using Google Translate to see the content, the main story was on an F-16 crash in Ukraine. Unfortunately, TV9 Bharatvarsh has a 24/7 stream on the Russo-Ukrainian War, which means they mention the F-16 a LOT.</p>
                 <br>
-                <p>My next approach was translating one of the "breaking news" events in the scrolling ticker at the bottom of the screen. One that seemed promising was Sharad Pawar saying "We will not sit silent for the next 2 months." Looking this up was able to give me a general date, then combining that with a Google search to filter the results for that target timeframe was able to get me a small list of videos to sift through!</p>
+                <p>My next approach was translating one of the "breaking news" events in the scrolling ticker at the bottom of the screen. One that seemed promising was Sharad Pawar saying "We will not sit silent for the next 2 months." Looking this up gave me a general date, and combining that with a Google search filtered to that timeframe got me a small list of videos to sift through!</p>
                 <br>
-                
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
-                        <a href="https://www.google.com/search?q=%22TV9+Bharatvarsh%22+f-16+%E0%A4%B6%E0%A4%B0%E0%A4%A6+%E0%A4%AA%E0%A4%B5%E0%A4%BE%E0%A4%B0&client=firefox-b-1-e&sca_esv=ad3bfb9a4481301e&channel=entpr&udm=7&biw=2540&bih=936&tbs=cdr%3A1%2Ccd_min%3A8%2F31%2F2024%2Ccd_max%3A9%2F2%2F2024&sxsrf=AE3TifNgl3sdNPJ7cxIpcCf0yFzbhw2dSQ%3A1757023687132&ei=xw26aNfqB9SJkPIPuv3NkQ8&ved=0ahUKEwiX6u6lj8CPAxXUBEQIHbp-M_IQ4dUDCBE&uact=5&oq=%22TV9+Bharatvarsh%22+f-16+%E0%A4%B6%E0%A4%B0%E0%A4%A6+%E0%A4%AA%E0%A4%B5%E0%A4%BE%E0%A4%B0&gs_lp=EhZnd3Mtd2l6LW1vZGVsZXNzLXZpZGVvIi0iVFY5IEJoYXJhdHZhcnNoIiBmLTE2IOCktuCksOCkpiDgpKrgpLXgpL7gpLAyBRAAGO8FMggQABiABBiiBDIFEAAY7wUyBRAAGO8FSKh2UI0GWNtxcAF4AJABAJgBdKABzAGqAQMxLjG4AQPIAQD4AQH4AQKYAgOgAt4BwgIHECMYJxiuApgDAIgGAZIHAzIuMaAHrgeyBwMxLjG4B9gBwgcDMi0zyAcM&sclient=gws-wiz-modeless-video" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300] text-sm break-all">Google Search Results</a>
+                        <a href="https://www.google.com/search?q=%22TV9+Bharatvarsh%22+f-16+%E0%A4%B6%E0%A4%B0%E0%A4%A6+%E0%A4%AA%E0%A4%B5%E0%A4%BE%E0%A4%B0&amp;udm=7&amp;tbs=cdr%3A1%2Ccd_min%3A8%2F31%2F2024%2Ccd_max%3A9%2F2%2F2024" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">Google Search Results</a>
                     </div>
                 </div>
                 <br>
-                
-                <p>Eventually I came across something that matched my target fairly well <a href="https://www.youtube.com/watch?v=azrjVevj-_M" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">this YouTube video</a>. It is not an exact 1 to 1 match, however I am fairly certain TV9 Bharatvarsh does different streams for local and internet broadcasts, which would explain the difference. Given the date and footage used I am fairly confident in being able to confirm the date as <strong>September 1st 2024, 9:14PM</strong>.</p>
+                <p>Eventually I came across something that matched my target fairly well: <a href="https://www.youtube.com/watch?v=azrjVevj-_M" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">this YouTube video</a>. It is not an exact 1 to 1 match, however I am fairly certain TV9 Bharatvarsh does different streams for local and internet broadcasts, which would explain the difference. Given the date and footage used I am fairly confident in being able to confirm the date as <strong>September 1st, 2024 at 9:14 PM</strong>.</p>
                 <br>
-                
-                <h2 id="step-two" class="text-center">Step Two: The Location Challenge</h2>
+                <h2 id="step-two" class="text-xl font-bold mt-4">Step Two: The Location Challenge</h2>
                 <br>
-                <p>Part B was a little bit harder and I was lost on where to start. The video includes very little to start with in terms of geolocation. The only real info I had was the language spoken and the country knowing that the broadcast was in Hindi helped me limit my search to central and north-western India. I started my search by looking for the most popular international airports in the region and ended up checking out the New Delhi airport first.</p>
+                <p>Part B was a little bit harder and I was lost on where to start. The video includes very little to start with in terms of geolocation. The only real info I had was the language spoken and the country. Knowing that the broadcast was in Hindi helped me limit my search to central and north-western India. I started my search by looking for the most popular international airports in the region and ended up checking out the New Delhi airport first.</p>
                 <br>
                 <p>Using Google search image results, I was able to very quickly find that the glass in Terminal 3 matched with the video exactly, but I was really struggling to find a match for the actual TV units.</p>
                 <br>
-                
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
-                        <a href="https://upload.wikimedia.org/wikipedia/commons/f/f4/Terminal_3_Interior_-_Indira_Gandhi_International_Airport_-_New_Delhi_2016-08-08_9232.JPG" target="_blank" rel="noopener noreferrer">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Terminal_3_Interior_-_Indira_Gandhi_International_Airport_-_New_Delhi_2016-08-08_9232.JPG" alt="Terminal 3 Interior Indira Gandhi International Airport" class="w-full object-contain">
-                        </a>
-                        <p class="text-center mt-2 text-sm">Terminal 3 Interior | Indira Gandhi International Airport</p>
+                        <div class="image-container">
+                            <a href="https://commons.wikimedia.org/wiki/File:Terminal_3_Interior_-_Indira_Gandhi_International_Airport_-_New_Delhi_2016-08-08_9232.JPG" target="_blank" rel="noopener noreferrer">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Terminal_3_Interior_-_Indira_Gandhi_International_Airport_-_New_Delhi_2016-08-08_9232.JPG/1280px-Terminal_3_Interior_-_Indira_Gandhi_International_Airport_-_New_Delhi_2016-08-08_9232.JPG" alt="Terminal 3 Interior Indira Gandhi International Airport" class="w-full object-contain" width="1280" height="851" loading="lazy" decoding="async">
+                            </a>
+                            <div class="image-caption">Terminal 3 Interior | Indira Gandhi International Airport</div>
+                        </div>
+                        <p class="text-center mt-2 text-xs text-gray-400">Photo: <a href="https://commons.wikimedia.org/wiki/File:Terminal_3_Interior_-_Indira_Gandhi_International_Airport_-_New_Delhi_2016-08-08_9232.JPG" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">Wikimedia Commons</a></p>
                     </div>
                 </div>
                 <br>
-                
-                <p>I eventually moved away from Google Images and started using street view to view 360-degree images from inside Terminal 3. I still was not having much luck until I found a photo from 2023 which had the exact TV stands I was looking for! I am fairly sure sometime in 2020-2021 all of the old "Samsung" TV stands were replaced with the modern looking black/grey ones! Because most of the photos were uploaded pre-2020, this made confirming the airport extremely hard!</p>
+                <p>I eventually moved away from Google Images and started using Street View to see 360-degree images from inside Terminal 3. I still was not having much luck until I found a photo from 2023 which had the exact TV stands I was looking for! I am fairly sure sometime in 2020-2021 all of the old "Samsung" TV stands were replaced with the modern looking black/grey ones! Because most of the photos were uploaded pre-2020, this made confirming the airport extremely hard!</p>
                 <br>
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
-                        <a href="../img/OSINT.jpg" target="_blank" rel="noopener noreferrer">
-                            <img src="../img/OSINT.jpg" alt="Matching TV stands!" class="w-full object-contain">
-                        </a>
-                        <p class="text-center mt-2 text-sm">Matching TV stands!</p>
+                        <div class="image-container">
+                            <a href="../img/OSINT.jpg" target="_blank" rel="noopener noreferrer">
+                                <img src="../img/OSINT.jpg" alt="Matching TV stands!" class="w-full object-contain" width="531" height="570" decoding="async">
+                            </a>
+                            <div class="image-caption">Matching TV stands!</div>
+                        </div>
                     </div>
                 </div>
                 <br>
@@ -108,7 +106,6 @@
                     </div>
                 </div>
                 <br>
-                
                 <div class="border-t border-gray-600 pt-4 mt-8">
                     <h3 class="text-lg font-bold mb-2 text-center">Final Answer</h3>
                     <ul class="text-center">

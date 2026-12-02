@@ -5,56 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BLOG_POST_TITLE - Landon Mello</title>
     <meta name="description" content="BLOG_POST_DESCRIPTION" />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="/css.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
-        </div>        
+        </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">PROJECTS</a>
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono text-center">
+            <div class="p-2 bg-black text-white text-center">
                 <h2>BLOG_POST_TITLE</h2>
                 <p class="text-sm text-gray-300 mb-4">Published: DATE_HERE</p>
                 <br>
-                
+
                 <!-- Introduction paragraph -->
                 <p>INTRODUCTION_PARAGRAPH_HERE - This should be a compelling opening that hooks the reader and introduces the main topic of your blog post.</p>
                 <br>
-                
+
                 <!-- Optional: Hero image -->
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
-                        <img src="../img/IMAGE_FILENAME_HERE.jpg" alt="IMAGE_ALT_TEXT_HERE" class="w-full object-contain">
-                        <p class="text-center mt-2 text-sm">IMAGE_CAPTION_HERE</p>
+                        <div class="image-container">
+                            <img src="../img/IMAGE_FILENAME_HERE.jpg" alt="IMAGE_ALT_TEXT_HERE" class="w-full object-contain">
+                            <div class="image-caption">IMAGE_CAPTION_HERE</div>
+                        </div>
                     </div>
                 </div>
                 <br>
-                
+
                 <!-- Main content sections -->
                 <h2 id="section-1" class="text-center">SECTION_1_TITLE</h2>
                 <br>
                 <p>SECTION_1_CONTENT_HERE - This is where you dive into the main content of your blog post. Use multiple paragraphs to break up ideas and make it easy to read.</p>
                 <br>
-                
+
                 <!-- Optional: Code block or technical content -->
                 <div class="ascii-container">
                 <pre class="ascii-art"><code>
@@ -62,25 +65,29 @@ CODE_OR_ASCII_ART_HERE
                 </code></pre>
                 </div>
                 <br>
-                
+
                 <!-- Optional: Multiple images side by side -->
                 <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
                     <div class="w-full md:w-1/2 max-w-md">
-                        <img src="../img/IMAGE_1_FILENAME_HERE.jpg" alt="IMAGE_1_ALT_TEXT_HERE" class="w-full object-contain">
-                        <p class="text-center mt-2 text-sm">IMAGE_1_CAPTION_HERE</p>
+                        <div class="image-container">
+                            <img src="../img/IMAGE_1_FILENAME_HERE.jpg" alt="IMAGE_1_ALT_TEXT_HERE" class="w-full object-contain">
+                            <div class="image-caption">IMAGE_1_CAPTION_HERE</div>
+                        </div>
                     </div>
                     <div class="w-full md:w-1/2 max-w-md">
-                        <img src="../img/IMAGE_2_FILENAME_HERE.jpg" alt="IMAGE_2_ALT_TEXT_HERE" class="w-full object-contain">
-                        <p class="text-center mt-2 text-sm">IMAGE_2_CAPTION_HERE</p>
+                        <div class="image-container">
+                            <img src="../img/IMAGE_2_FILENAME_HERE.jpg" alt="IMAGE_2_ALT_TEXT_HERE" class="w-full object-contain">
+                            <div class="image-caption">IMAGE_2_CAPTION_HERE</div>
+                        </div>
                     </div>
                 </div>
                 <br>
-                
+
                 <h2 id="section-2" class="text-center">SECTION_2_TITLE</h2>
                 <br>
                 <p>SECTION_2_CONTENT_HERE - Continue with more detailed content, technical explanations, or personal insights.</p>
                 <br>
-                
+
                 <!-- Optional: Video content -->
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
@@ -92,17 +99,17 @@ CODE_OR_ASCII_ART_HERE
                     </div>
                 </div>
                 <br>
-                
+
                 <h2 id="challenges" class="text-center">Challenges</h2>
                 <br>
                 <p>CHALLENGES_CONTENT_HERE - Discuss any difficulties you encountered, problems you solved, or lessons learned during the project or topic you're writing about.</p>
                 <br>
-                
+
                 <h2 id="conclusion" class="text-center">Conclusion</h2>
                 <br>
                 <p>CONCLUSION_CONTENT_HERE - Wrap up your blog post with key takeaways, future plans, or final thoughts on the topic.</p>
                 <br>
-                
+
                 <!-- Optional: Links to related content -->
                 <div class="border-t border-gray-600 pt-4 mt-8">
                     <h3 class="text-lg font-bold mb-2">Related Content</h3>

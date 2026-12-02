@@ -3,48 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MRMT Project - Landon Mello</title>
-    <meta name="description" content="MRMT - A connection standard for High Speed rack mount devices." />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="../css.css">
+    <title>MRMT - Landon Mello</title>
+    <meta name="description" content="MRMT - a connection standard for high speed rack mount devices." />
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
-        </div>        
+        </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">PROJECTS</a>
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono text-center">
-                <h2>Modular Rack Mount Things (MRMT)</h2>
+            <div class="p-2 bg-black text-white text-center">
                 <br>
-                <p>The MRMT project is a general-purpose framework designed to provide a flexible, high-speed, and easy to design for platform with a focus on modularity and affordability. I have some upcoming SDR projects that have a need for high speed communication, and after roughing out some ideas for that, I thought it would be cool to build out the system into its own standard that I can use for any upcoming projects.</p>
+                <h2 class="text-2xl font-bold">MRMT</h2>
+                <p class="text-sm text-gray-300">Modular Rack Mount Things</p>
                 <br>
-                <p>For the backplane we drew inspiration from the military OpenVPX standard with high speed board to board communication for latency-sensitive and high bandwidth applications, along with 100BASE-T ethernet feeding into a router board for slower speed board to board communication along with data input and output.</p>
+                <p>The MRMT project is a general purpose framework designed to provide a flexible, high speed platform that is easy to design for, with a focus on modularity and affordability. I have some upcoming SDR projects that need high speed communication, and after roughing out some ideas for that, I thought it would be cool to build the system out into its own standard that I can use for any future projects.</p>
+                <br>
+                <p>For the backplane, I drew inspiration from the military OpenVPX standard, with high speed board to board communication for latency sensitive and high bandwidth applications, along with 100BASE-T Ethernet feeding into a router board for slower board to board communication and data input and output.</p>
                 <br>
                 <div class="w-full flex justify-center p-0">
                     <object class="w-full max-w-4xl aspect-[8.5/11] overflow-hidden md:overflow-auto m-0 bg-black" type="application/pdf" data="../img/MRMT-Drawing.pdf#zoom=100&amp;scrollbar=0&amp;toolbar=0&amp;navpanes=0&amp;pagemode=none&amp;view=FitH">
-                        <p>No PDF for you :(</p>
+                        <p>Your browser can't display the PDF here. <a href="../img/MRMT-Drawing.pdf" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">Open the MRMT drawing</a></p>
                     </object>
                 </div>
                 <br>
-                <p>The MRMT system features a standard PCB size of 95mm x 100mm with DIN41612 connectors for robust module-to-backplane communication, there are two backplane connectors, one for the high speed surface (HSS) which includes the high speed board to board communication along with the 100BASE-T ethernet, and another connector called the utility surface (US) providing power at 5 and 12 volts, and one low speed communication surface. This is done so that low speed devices do not need to spend money on a large DIN41612 connector to communicate on the HSS</p>
+                <p>The MRMT system uses a standard PCB size of 95 × 100 mm, with DIN 41612 connectors for robust module to backplane communication. There are two backplane connectors. The first is the high speed surface (HSS), which carries the high speed board to board communication along with the 100BASE-T Ethernet. The second, called the utility surface (US), provides power at 5 and 12 volts and one low speed communication surface. This way, low speed devices do not need to spend money on a large DIN 41612 connector just to communicate on the HSS.</p>
+                <br>
+                <p>The first module built for the standard is the <a href="MRMT-PSU" class="text-blue-400 hover:text-[#ef6300]">MRMT PSU Module</a>, which powers the rack through the utility surface.</p>
             </div>
           </div>
         </div>

@@ -3,130 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alucard Project - Landon Mello</title>
-    <meta name="description" content="Alucard - A custom electronics project." />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="../css.css">
+    <title>BYTECARD - Landon Mello</title>
+    <meta name="description" content="BYTECARD - a pocket sized 8 bit ALU business card built from basic logic gates." />
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
         </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">PROJECTS</a>
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono">
-              <h2 id="introduction" class="text-center">Introduction</h2>
-    <p>If you have spent any amount of time on my website you have most likely seen my original <a href="">PCB business card</a>. While it was a great conversation starter it had a couple issues. The main one for me was size, while the height and width were that of a regular business card, the battery holder on the back made it much to large to conveniently fit anywhere, the second is the fact that a business card sized game console is just not that new anymore. I have seen countless projects (<a href="https://www.youtube.com/watch?v=OW_Sk_dbQm8">like so</a>) that absolutely blow mine out of the water in terms of looks and performance. Because of this I decided to go back to the drawing board and make something I have never seen done before in a business card format.</p>
-    <h2 id="alu-basics" class="text-center">ALU Basics</h2>
-    <p>An ALU(Arithmetic Logic Unit) is the beating heart of any processor and is responsible for arithmetic calculations like addition and subtraction. If you are familiar with Ben Eaters wonderful <a href="https://eater.net/8bit/"> breadboard 8 bit computer</a> project you have seen this type of ALU in use before.</p>
-    <p>I have always had an interest in logic gate computers and thought it would make for one very unique business card. I could have just added an 4 or 8 bit adder (like the popular 74ls283 chip series) and called it a day, but I decided to limit myself to only basic logic gates (Maybe in the future this could be done with all transistors, but that is a project for another day). Due to the limited space available on a business card sized PCB, and the fact that I wanted to keep the price below 5 dollars, I fought back the feature creep urge to constantly add features to the board. I settled on a final feature set of a 8 bit adder with the option to do subtraction operations as well</p>
-    <p>I started the project with a basic ALU</p>
-    <div class="ascii-container">
-    <pre class="ascii-art"><code>
-A1─────┬──►│XOR                           
-       │   │XOR───┬────►│XOR              
-B1───┬─┼──►│XOR   │     │XOR────►SUM      
-     │ │        ┌─│────►│XOR              
-C────│─│────────┤ │                       
-     │ │        │ └►│&amp;&amp;                   
-     │ │        │   │&amp;&amp;───►│OR            
+            <div class="p-2 bg-black text-white text-center">
+                <br>
+                <h2 class="text-2xl font-bold">BYTECARD</h2>
+                <p class="text-sm text-gray-300">Pocket sized logic gate 8 bit ALU</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-md w-full">
+                        <div class="image-container">
+                            <img src="../img/thumb/bytecard.webp" alt="Render of the BYTECARD 8 bit ALU PCB" class="w-full object-contain" width="680" height="667" decoding="async">
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <h2 id="introduction" class="text-xl font-bold mt-4">Introduction</h2>
+                <br>
+                <p>If you have spent any amount of time on my website, you have most likely seen my original <a href="pcb-business-card" class="text-blue-400 hover:text-[#ef6300]">PCB business card</a>. While it was a great conversation starter, it had a couple of issues. The main one for me was size: the height and width were that of a regular business card, but the battery holder on the back made it much too bulky to conveniently fit anywhere. The second is that a business card sized game console just isn't that new anymore. I have seen countless projects (<a href="https://www.youtube.com/watch?v=OW_Sk_dbQm8" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">like this one</a>) that absolutely blow mine out of the water in terms of looks and performance. Because of this, I decided to go back to the drawing board and make something I have never seen done before in a business card format.</p>
+                <br>
+                <h2 id="alu-basics" class="text-xl font-bold mt-4">ALU Basics</h2>
+                <br>
+                <p>An ALU (Arithmetic Logic Unit) is the beating heart of any processor and is responsible for arithmetic like addition and subtraction. If you are familiar with Ben Eater's wonderful <a href="https://eater.net/8bit/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">breadboard 8 bit computer</a> project, you have seen this type of ALU in use before.</p>
+                <br>
+                <p>I have always had an interest in logic gate computers and thought one would make for a very unique business card. I could have just added a 4 or 8 bit adder chip (like the popular 74LS283) and called it a day, but I decided to limit myself to only basic logic gates. (Maybe one day this could be done entirely with transistors, but that is a project for another day.) Due to the limited space on a business card sized PCB, and wanting to keep the price below 5 dollars, I fought back the urge to keep adding features and settled on an 8 bit adder with the option to do subtraction as well.</p>
+                <br>
+                <p>I started the project with a basic one bit ALU:</p>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code>A1─────┬──►│XOR
+       │   │XOR───┬────►│XOR
+B1───┬─┼──►│XOR   │     │XOR────►SUM
+     │ │        ┌─│────►│XOR
+C────│─│────────┤ │
+     │ │        │ └►│&amp;&amp;
+     │ │        │   │&amp;&amp;───►│OR
      │ └──►│&amp;&amp;  └──►│&amp;&amp;    │OR──►Carry Out
-     │     │&amp;&amp;────────────►│OR            
-     └────►│&amp;&amp;                            
-    </code></pre>
-    </div>
-    <p>This may look complex at first glance, but when you break it down into its individual paths, it begins to make more sense. A1 and B1 are the two main inputs along with C, the carry input from the prior ALU, if only one is active the output (SUM) should be active, however if both inputs (A1 &amp; B1) are active, than the SUM light should not be active, and the Carry Out instead should be active. The final top XOR gate exists to allow for both A1 and B1 to be true, while also handling a carry in bit from the prior ALU. In this situation both the SUM and Carry Out lines should be true.</p>
-    <p>Lets give a real life example, Imagine an input of</p>
-    <p>A1 | 1<br>
-    B1 | 0<br>
-    C | 0</p>
-    <p>The first XOR gate is met with a 1 and a 0, resulting in a 1</p>
-    <div class="ascii-container">
-    <pre class="ascii-art"><code>
-    A1(1)────►│XOR                           
-              │XOR──►(1)
-    B1(0)────►│XOR                         
-    </code></pre>
-    </div>
-    <p>With no carry bit, the second XOR gate is given a 1,0 input, resulting in 1.</p>
-    <div class="ascii-container">
-    <pre class="ascii-art"><code>
-    A1(1)─────►│XOR                           
-               │XOR───(1)──►│XOR              
-    B1(0)─────►│XOR         │XOR────►SUM(1)     
-    C (0)─────────────(0)──►│XOR     
-    </code></pre>
-    </div>
-    <p>Lets now look at an example that activates the carry bit, an input of 1 on both A1 and B1<br>
-    A1 | 1<br>
-    B1 | 1<br>
-    C | 0<br>
-    The first XOR gate results in 0, however the AND gate below results in true</p>
-    <div class="ascii-container">
-    <pre class="ascii-art"><code>
-    A1(1)──┬──►│XOR                           
-           │   │XOR─►(0)            
-    B1(1)┬─┼──►│XOR        
-         │ │           
-         │ └(1)►│&amp;&amp; 
-         │      │&amp;&amp;─►(1)          
-         └──(1)►│&amp;&amp;                            
-    </code></pre>
-    </div>
-    <p>This 1 from the &amp;&amp; gate than goes to the next OR gate, where it is allowed through, setting the Carry Out true.</p>
-    <div class="ascii-container">
-    <pre class="ascii-art"><code>
-    A1(1)──┬──►│XOR                           
-           │   │XOR───┬─(0)►│XOR              
-    B1(1)┬─┼──►│XOR   │     │XOR────►SUM(0)      
-         │ │        ┌─│─(0)►│XOR              
-    C(0)─│─│────────┤ │                       
-         │ │        │ └(0)►│&amp;&amp;                   
-         │ │        │      │&amp;&amp;─(0)►│OR            
-         │ └(1)►│&amp;&amp; └──(0)►│&amp;&amp;     │OR──►Carry Out(1)
-         │      │&amp;&amp;(1)─────────(1)►│OR    
-         └──(1)►│&amp;&amp;                            
-    </code></pre>
-    </div>
-    <p>Now lets look at a more complicated situation, Imagine an input of<br>
-    A1 | 1<br>
-    B1 | 0<br>
-    C | 1<br>
-    This gives us a problem we have not seen before. Logically, we know this will result in a high Carry Out signal, but lets look at the logic gates that cause this result.</p>
-    <div class="ascii-container">
-    <pre class="ascii-art"><code>
-    A1(1)──┬──►│XOR                           
-           │   │XOR───┬─(1)►│XOR              
-    B1(0)┬─┼──►│XOR   │     │XOR────►SUM(0)      
-         │ │        ┌─│─(1)►│XOR              
-    C(1)─│─│────────┤ │                       
-         │ │        │ └(1)►│&amp;&amp;                   
-         │ │        │      │&amp;&amp;─(1)►│OR            
-         │ └(1)►│&amp;&amp; └──(1)►│&amp;&amp;     │OR──►Carry Out(1)
-         │      │&amp;&amp;(0)─────────(0)►│OR    
-         └──(0)►│&amp;&amp;                            
-    </code></pre>
-    </div>
-    <p>When these ALU modules are connected together, with the Carry Out being linked to the Carry In of the next module, the result is a scalable adder design. 8 of these modules make up the ALU on my business card, with the addition of a XOR gate on the B inputs, a switch can be added to allow for subtraction as well.</p>
-    <p>Below is an interactive ALU demo, you can try out the examples above, or put in any combination of inputs you want!</p>
- 
+     │     │&amp;&amp;────────────►│OR
+     └────►│&amp;&amp;</code></pre>
+                </div>
+                <br>
+                <p>This may look complex at first glance, but when you break it down into its individual paths it begins to make more sense. A1 and B1 are the two main inputs, along with C, the carry input from the previous ALU. If only one input is active, the output (SUM) should be active. If both A1 and B1 are active, SUM should be off and Carry Out should be active instead. The last XOR gate at the top handles the carry in bit from the previous ALU, so when A1, B1 and C are all active, both SUM and Carry Out should be active.</p>
+                <br>
+                <p>Let's start with a simple example. Imagine an input of:</p>
+                <br>
+                <p>A1 | 1<br>B1 | 0<br>C&nbsp; | 0</p>
+                <br>
+                <p>The first XOR gate gets a 1 and a 0, resulting in a 1.</p>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code>A1(1)────►│XOR
+          │XOR──►(1)
+B1(0)────►│XOR</code></pre>
+                </div>
+                <br>
+                <p>With no carry bit, the second XOR gate also gets a 1 and a 0, so SUM is 1.</p>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code>A1(1)─────►│XOR
+           │XOR───(1)──►│XOR
+B1(0)─────►│XOR         │XOR────►SUM(1)
+C (0)─────────────(0)──►│XOR</code></pre>
+                </div>
+                <br>
+                <p>Now let's look at an example that activates the carry bit, with both A1 and B1 set to 1:</p>
+                <br>
+                <p>A1 | 1<br>B1 | 1<br>C&nbsp; | 0</p>
+                <br>
+                <p>The first XOR gate results in 0, but the AND gate below it outputs a 1.</p>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code>A1(1)──┬──►│XOR
+       │   │XOR─►(0)
+B1(1)┬─┼──►│XOR
+     │ │
+     │ └(1)►│&amp;&amp;
+     │      │&amp;&amp;─►(1)
+     └──(1)►│&amp;&amp;</code></pre>
+                </div>
+                <br>
+                <p>That 1 from the AND gate goes on to the OR gate, where it passes straight through and sets Carry Out to 1.</p>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code>A1(1)──┬──►│XOR
+       │   │XOR───┬─(0)►│XOR
+B1(1)┬─┼──►│XOR   │     │XOR────►SUM(0)
+     │ │        ┌─│─(0)►│XOR
+C(0)─│─│────────┤ │
+     │ │        │ └(0)►│&amp;&amp;
+     │ │        │      │&amp;&amp;─(0)►│OR
+     │ └(1)►│&amp;&amp; └──(0)►│&amp;&amp;     │OR──►Carry Out(1)
+     │      │&amp;&amp;(1)─────────(1)►│OR
+     └──(1)►│&amp;&amp;</code></pre>
+                </div>
+                <br>
+                <p>Now for a more complicated situation. Imagine an input of:</p>
+                <br>
+                <p>A1 | 1<br>B1 | 0<br>C&nbsp; | 1</p>
+                <br>
+                <p>This is a case we haven't seen yet. We know this should result in a high Carry Out, but let's look at which logic gates make that happen.</p>
+                <br>
+                <div class="ascii-container">
+<pre class="ascii-art"><code>A1(1)──┬──►│XOR
+       │   │XOR───┬─(1)►│XOR
+B1(0)┬─┼──►│XOR   │     │XOR────►SUM(0)
+     │ │        ┌─│─(1)►│XOR
+C(1)─│─│────────┤ │
+     │ │        │ └(1)►│&amp;&amp;
+     │ │        │      │&amp;&amp;─(1)►│OR
+     │ └(1)►│&amp;&amp; └──(1)►│&amp;&amp;     │OR──►Carry Out(1)
+     │      │&amp;&amp;(0)─────────(0)►│OR
+     └──(0)►│&amp;&amp;</code></pre>
+                </div>
+                <br>
+                <p>When these ALU modules are chained together, with each Carry Out linked to the Carry In of the next module, the result is a scalable adder. Eight of these modules make up the ALU on my business card, and by adding an XOR gate on each B input, a switch can be added to allow for subtraction as well.</p>
+                <br>
+                <p>Below is an interactive ALU demo. Try out the examples above, or put in any combination of inputs you want!</p>
+                <br>
     <!-- ALU DEMO DO NOT REMOVE WHEN UPDATING MD -->
     <div class="ascii-container">
        <div>
@@ -135,28 +155,34 @@ C────│─│────────┤ │
         <label>Carry In (C): <input type="checkbox" id="C"></label>
        </div>
        <pre class="ascii-art">
-A1(<span class="a1">0</span>)──┬──►│XOR                           
-       │   │XOR───┬─(<span class="xor1">0</span>)►│XOR              
-B1(<span class="b1">0</span>)┬─┼──►│XOR   │     │XOR────►SUM(<span id="xor2">0</span>)      
-     │ │        ┌─│─(<span class="c">0</span>)►│XOR              
-C(<span class="c">0</span>)─│─│────────┤ │                       
-     │ │        │ └(<span class="xor1">0</span>)►│&&                   
-     │ │        │      │&&─(<span id="and2">0</span>)►│OR            
+A1(<span class="a1">0</span>)──┬──►│XOR
+       │   │XOR───┬─(<span class="xor1">0</span>)►│XOR
+B1(<span class="b1">0</span>)┬─┼──►│XOR   │     │XOR────►SUM(<span id="xor2">0</span>)
+     │ │        ┌─│─(<span class="c">0</span>)►│XOR
+C(<span class="c">0</span>)─│─│────────┤ │
+     │ │        │ └(<span class="xor1">0</span>)►│&&
+     │ │        │      │&&─(<span id="and2">0</span>)►│OR
      │ └(<span class="a1">0</span>)►│&& └──(<span class="c">0</span>)►│&&     │OR──►Carry Out(<span id="or">0</span>)
-     │      │&&(<span id="and1">0</span>)────────────►│OR    
-     └──(<span class="b1">0</span>)►│&&                            
+     │      │&&(<span id="and1">0</span>)────────────►│OR
+     └──(<span class="b1">0</span>)►│&&
        </pre>
     </div>
     <script src="../alusim.js"></script>
     <!-- END ALU DEMO -->
-
-    <p>A full schematic of my PCB can be found on the github repository</p>
-    <p>####HERE####</p>
-    <h2 id="board-design">Board Design</h2>
-    <p>One of the biggest inspirations that made this project possible was finding this super smart and low profile <a href="https://x.com/matseng/status/1640683242490585089/"> 2032 battery holder</a> using parts of a paper clip and a unique footprint to hold the coin cell within the PCB. This massively cuts down on the depth of the finished PCB, and improves the look by a lot. Other than that the next challenge was finding low profile SMD switches, I settled on <a href="https://www.lcsc.com/product-detail/_SHOU-HAN-_C2681568.html">C2681568</a> from LCSC. With a total height of 1.4mm above the PCB plane, this was the lowest profile option I could find, and for only 3 cents each the price made these switches an easy choice. I went through many design revisions for the layout of switches and eventually decided on the following layout.</p>
-    <p>####IMAGE PLACEHOLDER&gt; DO NOT FORGET####</p>
-    <p>With switches on both sides of the pcb, this brings the total thickness to around 4.6mm with a 1.8mm PCB thickness. (IMO the sweet spot for nice feeling PCBs). The rest of the board was fairly easy to lay out, although the limiting size did make some of the routing a little tricky.</p>
-    <p>WIP</p>
+                <br>
+                <h2 id="board-design" class="text-xl font-bold mt-4">Board Design</h2>
+                <br>
+                <p>One of the biggest inspirations that made this project possible was finding this super smart, low profile <a href="https://x.com/matseng/status/1640683242490585089/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">CR2032 battery holder</a>, which uses parts of a paper clip and a unique footprint to hold the coin cell inside the PCB. This massively cuts down on the thickness of the finished board and improves the look a lot. The next challenge was finding low profile SMD switches. I settled on <a href="https://www.lcsc.com/product-detail/_SHOU-HAN-_C2681568.html" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-[#ef6300]">C2681568</a> from LCSC: at 1.4 mm tall above the PCB, it was the lowest profile option I could find, and at only 3 cents each the price made them an easy choice. I went through many design revisions for the switch layout and eventually settled on the following.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl w-full">
+                        <div class="border-2 border-dashed border-gray-500 p-8 text-sm text-gray-400">IMAGE: switch layout</div>
+                    </div>
+                </div>
+                <br>
+                <p>With switches on both sides of the PCB, the total thickness comes to around 4.6 mm on a 1.8 mm board (IMO the sweet spot for nice feeling PCBs). The rest of the board was fairly easy to lay out, although the limited size did make some of the routing a little tricky.</p>
+                <br>
+                <p class="text-sm text-gray-300">This write-up is still a work in progress.</p>
             </div>
           </div>
         </div>

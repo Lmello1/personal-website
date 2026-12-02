@@ -1,0 +1,8 @@
+/* Tailwind build input. Rebuild style.css after changing classes in any page:
+   npm run build:css */
+@import "tailwindcss" source(none);
+@source "./*.html";
+@source "./blog/*.html";
+@source "./projects/*.html";
+
+@import "./css.css";

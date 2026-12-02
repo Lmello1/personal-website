@@ -1,68 +1,75 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="../css.css">
+    <title>MRMT PSU Module - Landon Mello</title>
+    <meta name="description" content="MRMT PSU Module - an 8-40 VDC input, 5 V and 12 V switch mode power supply for the MRMT rack system." />
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 min-w-35 transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 min-w-35 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
         </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">PROJECTS</a>
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono text-center">
-
-              <br>
-              <h2>Introduction</h2>
-              <br>
-<p>The MRMT Power Supply Module is a compact, switch-mode power supply board designed to supply power to standard MRMT racks. It accepts a wide input voltage 8-40VDC, steps it down to 5V and 12V at 4 amps each, and outputs it on a the utility layer DIN 41612 interface providing a total of 68W to the unit.</p>
-<br>
-<div class="flex justify-center">
-  <div class="max-w-2xl">
-    <a href="../img/MRMT-2U-PSU.svg" target="_blank">
-      <img src="../img/MRMT-2U-PSU.svg" alt="MRMT Schematic" class="w-full object-contain">
-    </a>
-  </div>
-</div>
-<br>
-<h2>Description</h2>
-<br>
-<p>This 2U MRMT Module uses a custom sheet metal front plate to allow for easy connections of either XT60, PP15 Anderson connectors, or any other miscellaneous power input via screw terminals. Power regulation is handled by a pair of LM2679SX regulators - one for each rail. The LM26795X regulators allow for up to 7A of output on each rail, however the DIN41612 connectors are only rated for 2A per pin (each rail uses 2 pins to connect to the backplane, thus allowing 4A per rail). Luckily current limiting can be changed very easily by the swappage of a resistor, in the future it would be very cool to have a "battle short" mode to allow the regulators to work at there full capacity for short amounts of time.
-<br><br>
-Control, monitoring, and communication is all handled by the onboard STM32 microprocessor. I ended up using one that I already had in stock, a STM32C011F4P6. This processor is responsible for monitoring the current draw, temperature, and status of both regulators, reporting this info both to the CANbus utility layer and via 4 status LEDs at the front of the module. By having the power supply in constant communication with the rest of the modules, it allows for dynamic power allocation and the ability to prioritize power delivery to specific modules. It also has the added beneficent of being able to turn off the 12V rail if nothing in the rack is drawing from it as most modules only use 5V. Because this unit spends a lot of its time running under battery power, any power savings is great to take advantage of.
-<br><br>
-Thermals are controlled with heat sinks soldered onto the PCB ground plane that are aligned to allow airflow from the back to the front. Currently all cooling is done passively however there are extra pins on the microcontroller and enough space near the back of the unit to stick a fan should the need for active cooling arise during testing.</p>
-<br>
-<h2>Challenges</h2>
-<br>
-<p>For me, the biggest challenge was wrapping my head around SMPS design, as a Mechanical Engineer by school I had to start from scratch and work my way up from the bottom. The original idea for this module was to have a SMPS that could also take 120VAC down to the required 5 and 12V, however this idea was quickly abandoned once I saw the amount of work and testing required for high voltage SMPS design in such a small space. Eventually I am sure I will revisit this when I have more design experience (and more money to turn into smoke on a test bench) but for now, having a wall wart to break down to 30VDC is a simple solution.
-<br><br>
-Since this was the first module for the MRMT project, I had the ability to tweak the MRMT standards when I found things that could be improved. One of the things that I debated with for a while was the two wire communication method to use for the utility layer on the backplane. My go to standard for 2 wire stuff is normally I2C, however due to the modular nature of MRMT, static I2C addresses could become a problem down the line. While I3C, the new version of I2C, does fix this issue, chips supporting I3C are still relatively expensive for my budget
-<br><br>
-I than went through a number of other options, and eventually decide on using CANbus. The standardization of CANbus made it easy to find a standard module to use on most MRMT boards, and due to the fact that CANbus was originally designed for use in the automotive sector, it is a very robust communication protocol. This makes it great for a use case with a lot of unknowns (hot plugging, unknown new board standards, low quality connectors,...)</p>
-<br>
-<h2>Conclusion</h2>
-<br>
-<p>In the end I was able to learn a lot from this project, this was the first power supply design that went beyond basic linear regulators and it was very interesting to learn the theory behind switching mode power supplies. In addition it was very rewarding to see the standards made for MRMT come together to form a cohesive end product. While a power supply on its own may not be very cool, it is the first step towards making cool modules within the MRMT standard.</p>
+            <div class="p-2 bg-black text-white text-center">
+                <br>
+                <h2 class="text-2xl font-bold">MRMT PSU MODULE</h2>
+                <p class="text-sm text-gray-300">Adaptable DC/DC power supply for the MRMT system</p>
+                <br>
+                <h2 id="introduction" class="text-xl font-bold mt-4">Introduction</h2>
+                <br>
+                <p>The MRMT Power Supply Module is a compact switch mode power supply board designed to power standard MRMT racks. It accepts a wide 8-40 VDC input, steps it down to 5 V and 12 V at 4 A each, and outputs it on the utility layer DIN 41612 interface, providing a total of 68 W to the unit.</p>
+                <br>
+                <div class="flex justify-center">
+                    <div class="max-w-2xl">
+                        <div class="image-container">
+                            <a href="../img/MRMT-2U-PSU.svg" target="_blank" rel="noopener noreferrer">
+                                <img src="../img/MRMT-2U-PSU.svg" alt="MRMT 2U PSU schematic" class="w-full object-contain" decoding="async">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <h2 id="description" class="text-xl font-bold mt-4">Description</h2>
+                <br>
+                <p>This 2U MRMT module uses a custom sheet metal front plate to allow easy connection of XT60, PP15 Anderson connectors, or any other miscellaneous power input via screw terminals. Power regulation is handled by a pair of LM2679SX regulators, one for each rail. The LM2679SX allows for up to 7 A of output on each rail, however the DIN 41612 connectors are only rated for 2 A per pin (each rail uses 2 pins to connect to the backplane, allowing 4 A per rail). Luckily, the current limit can be changed very easily by swapping a resistor. In the future it would be very cool to have a "battle short" mode that lets the regulators run at their full capacity for short amounts of time.</p>
+                <br>
+                <p>Control, monitoring, and communication are all handled by the onboard STM32 microcontroller. I ended up using one I already had in stock, an STM32C011F4P6. It is responsible for monitoring the current draw, temperature, and status of both regulators, and reports this info both to the CANbus utility layer and through 4 status LEDs on the front of the module. Having the power supply in constant communication with the rest of the modules allows for dynamic power allocation and the ability to prioritize power delivery to specific modules. It also has the added benefit of being able to turn off the 12 V rail if nothing in the rack is drawing from it, since most modules only use 5 V. Because this unit spends a lot of its time running on battery power, any power savings are worth taking advantage of.</p>
+                <br>
+                <p>Thermals are handled by heat sinks soldered onto the PCB ground plane, aligned to allow airflow from the back to the front. Currently all cooling is passive, but there are spare pins on the microcontroller and enough space near the back of the unit to add a fan, should the need for active cooling come up during testing.</p>
+                <br>
+                <h2 id="challenges" class="text-xl font-bold mt-4">Challenges</h2>
+                <br>
+                <p>For me, the biggest challenge was wrapping my head around SMPS design. As a mechanical engineer by school, I had to start from scratch and work my way up. The original idea for this module was an SMPS that could also take 120 VAC down to the required 5 and 12 V, however this idea was quickly abandoned once I saw the amount of work and testing required for high voltage SMPS design in such a small space. I am sure I will revisit it eventually, when I have more design experience (and more money to turn into smoke on a test bench), but for now a wall wart that steps down to 30 VDC is a simple solution.</p>
+                <br>
+                <p>Since this was the first module for the MRMT project, I had the ability to tweak the MRMT standards whenever I found things that could be improved. One thing I went back and forth on for a while was which two wire communication method to use for the utility layer on the backplane. My go to standard for two wire stuff is normally I2C, however due to the modular nature of MRMT, static I2C addresses could become a problem down the line. While I3C, the newer version of I2C, does fix this issue, chips supporting I3C are still relatively expensive for my budget.</p>
+                <br>
+                <p>I then went through a number of other options and eventually decided on CANbus. Its standardization made it easy to find a standard module to use on most MRMT boards, and because CANbus was originally designed for the automotive sector, it is a very robust protocol. That makes it great for a use case with a lot of unknowns (hot plugging, new board standards, low quality connectors, and so on).</p>
+                <br>
+                <h2 id="conclusion" class="text-xl font-bold mt-4">Conclusion</h2>
+                <br>
+                <p>In the end I learned a lot from this project. This was my first power supply design that went beyond basic linear regulators, and it was very interesting to learn the theory behind switch mode power supplies. It was also very rewarding to see the standards made for MRMT come together into a cohesive end product. While a power supply on its own may not be very cool, it is the first step towards making cool modules within the MRMT standard.</p>
             </div>
           </div>
         </div>

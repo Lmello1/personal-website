@@ -5,77 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GOES Receiver Project - Landon Mello</title>
     <meta name="description" content="GOES Receiver - Real-time weather satellite downlink using SDR." />
-    <script src="../indexglobal.js"></script>
-    <link rel="stylesheet" type="text/css" href="../css.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body class="bg-black">
     <header class="flex flex-col items-center mt-4">
         <div class="relative w-full flex flex-col md:flex-row justify-center items-center mt-4">
-            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] rounded-none border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center" style="white-space: nowrap;">
+            <div class="w-full md:w-1/5 min-w-[300px] h-16 p-10 bg-[#393939] border-r-8 border-b-8 border-[#181818] flex flex-col items-center justify-center text-center whitespace-nowrap">
                 <h1 class="text-4xl font-bold text-white">LANDON MELLO</h1>
                 <p class="text-xl font-bold text-white">Mechanical Engineer</p>
             </div>
-            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:transform md:-translate-y-1/2 flex flex-col items-center space-y-0">
-                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
-                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
-                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white font-mono border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
+            <nav class="mt-4 md:mt-0 md:absolute md:right-1/5 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center space-y-0">
+                <a href="mailto:contact@landonmello.com" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="Email Contact">Email</a>
+                <a href="https://github.com/lmello1" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="GitHub Profile">GitHub</a>
+                <a href="https://linkedin.com/in/landonmello" target="_blank" rel="noopener noreferrer" class="bg-[#393939] text-white border-2 border-[#262626] w-32 hover:border-[#ef6300] transition text-center" aria-label="LinkedIn Profile">LinkedIn</a>
             </nav>
-        </div>        
+        </div>
         <nav class="mt-4 flex justify-center" aria-label="Main navigation">
-            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">HOME</a>
-            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">BLOG</a>
-            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] focus:outline-none transition text-center">PROJECTS</a>
+            <a href="../index" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">HOME</a>
+            <a href="../blog" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">BLOG</a>
+            <a href="../projects" class="w-28 px-4 bg-[#393939] text-white border-2 border-[#262626] hover:border-[#ef6300] focus:border-[#262626] transition text-center">PROJECTS</a>
         </nav>
     </header>
     <center>
         <br>
         <div class="w-3/5 min-w-100 p-1 border-1 bg-white">
           <div class="p-1 border-4 border-black">
-            <div class="p-2 bg-black text-white font-mono text-center">
-                <h2>GOES Receiver, Demodulator, and Web Server</h2>
+            <div class="p-2 bg-black text-white text-center">
                 <br>
-                <p>The GOES (Geostationary Operational Environmental Satellite) satellites are a series of weather observation satellites launched by NOAA to observe weather conditions over North America. The first GOES satellites was launched in the early 70s as GOES-1. The program was a success and launches continued over the years leading us to today where we have both GOES-16 as GOES-EAST and GOES-18 as GOES-WEST. These satellites are positioned in geostationary orbit. Meaning they orbit the Earth at the same rate as its rotation, allowing them to remain in a fixed position in the sky in relation to someone on earth. This means we can pull data from it 24/7 with a static antenna!</p>
+                <h2 class="text-2xl font-bold">GOES RECEIVER</h2>
+                <p class="text-sm text-gray-300">Receiver, Demodulator, and Web Server</p>
+                <br>
+                <p>The GOES (Geostationary Operational Environmental Satellite) satellites are a series of weather observation satellites launched by NOAA to observe weather conditions over North America. The first GOES satellite was launched in the mid 70s as GOES-1. The program was a success and launches continued over the years, leading us to today where we have both GOES-16 as GOES-East and GOES-18 as GOES-West.<sup>1</sup> These satellites are positioned in geostationary orbit, meaning they orbit the Earth at the same rate as it rotates, allowing them to stay in a fixed position in the sky relative to someone on the ground. This means we can pull data from them 24/7 with a static antenna!</p>
+                <br>
+                <p class="text-sm text-gray-300"><sup>1</sup> Note: this project was built before 2025. In April 2025, GOES-19 replaced GOES-16 as GOES-East, so the current pair is GOES-19 (East) and GOES-18 (West).</p>
                 <br>
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
                         <div class="image-container">
                             <a href="../img/G18_FC_20221021T230020Z.png" target="_blank" rel="noopener noreferrer">
-                                <img src="../img/G18_FC_20221021T230020Z-compressed.png" alt="GOES-18 Full Disk Image" class="w-full object-contain">
+                                <img src="../img/web/G18_FC_20221021T230020Z-compressed.webp" alt="GOES-18 Full Disk Image" class="w-full object-contain" width="1600" height="1600" decoding="async">
                             </a>
-                            <div class="image-caption">GOES-18 Full Disk FC, Click for full resolution</div>
+                            <div class="image-caption">GOES-18 full disk (click for full resolution)</div>
                         </div>
                     </div>
                 </div>
                 <br>
-                <p>The process of going from space noise to image is split into two main steps. First the signal is captured, demodulated, decoded, and packed into LRIT files. This processing is done by the Raspberry Pi 4b outside. From there it goes through Ethernet cable to my server inside called Hermes that further processes those LRIT files to the final images and data.</p>
+                <p>The process of going from space noise to image is split into two main steps. First the signal is captured, demodulated, decoded, and packed into LRIT files. This processing is done by the Raspberry Pi 4B outside. From there it goes over Ethernet to my server inside, called Hermes, which further processes those LRIT files into the final images and data.</p>
                 <br>
-                <h2 id="receiver-hardware">Receiver hardware</h2>
+                <h2 id="receiver-hardware" class="text-xl font-bold mt-4">Receiver Hardware</h2>
                 <br>
-                <p>All the reception hardware is built into a water-resistant box bought from one of the most respected hardware stores ever (harbor freight). From the 1.7Ghz antenna the signal is fed into the box into a Nooelec SAWbird, this device does two important things. It first acts as a Low Noise Amplifier (LNA) to boost the 1688Mhz signal, it also has a SAW filter to cut down any frequencies other than the wanted 1688Mhz LRIT band. From there it goes into a Nooelec NESDR v4 SDR than into the Raspberry Pi. All of this hardware is held inside the box with a 3d printed backplate. This was done to limit the amount of stress that happened to the signal cables and to allow proper airflow to the Raspberry Pi.</p>
+                <p>All the reception hardware is built into a water resistant box bought from one of the most respected hardware stores ever (Harbor Freight). From the 1.7 GHz antenna, the signal is fed into the box and into a Nooelec SAWbird, which does two important things. First, it acts as a Low Noise Amplifier (LNA) to boost the 1688 MHz signal, and second, it has a SAW filter to cut out any frequencies other than the wanted 1688 MHz LRIT band. From there it goes into a Nooelec NESDR v4 SDR, then into the Raspberry Pi. All of this hardware is held inside the box on a 3D printed backplate, which limits the stress on the signal cables and allows proper airflow to the Raspberry Pi.</p>
                 <br>
                 <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
                     <div class="w-full md:w-1/2 max-w-md">
                         <div class="image-container">
-                            <img src="../img/GOES-finished-night.jpg" alt="GOES receiver finished setup at night" class="w-full object-contain">
+                            <img src="../img/web/GOES-finished-night.webp" alt="GOES receiver finished setup at night" class="w-full object-contain" width="1200" height="1600" loading="lazy" decoding="async">
                             <div class="image-caption">Finished GOES receiver setup mounted outside</div>
                         </div>
                     </div>
                     <div class="w-full md:w-1/2 max-w-md">
                         <div class="image-container">
-                            <img src="../img/GOES-RPI-test-roof-with-laptop.jpg" alt="GOES RPI test setup on roof with laptop" class="w-full object-contain">
+                            <img src="../img/web/GOES-RPI-test-roof-with-laptop.webp" alt="GOES RPI test setup on roof with laptop" class="w-full object-contain" width="1600" height="1200" loading="lazy" decoding="async">
                             <div class="image-caption">SDR signal verification</div>
                         </div>
                     </div>
                 </div>
                 <br>
-                <h2 id="server-hardware">Server Hardware</h2>
+                <h2 id="server-hardware" class="text-xl font-bold mt-4">Server Hardware</h2>
                 <br>
-                <p>I got this server specifically for this project and it may have been the best 100 dollars I spent! The same server you are reading this website from right now! It runs on a Intel Xeon E3-1220 V2 with 32Gigs of ddr3 ram. Most importantly for this project it has 6 drive bays! Running raid5 with the 1tb drives the server came with (I told you I got a good deal) gives me a total of 5tb usable space with one drive redundancy! Goesproc hardly takes up any processing power to run which lets me do a lot more with the server than just GOES.</p>
+                <p>I got this server specifically for this project, and it may have been the best 100 dollars I ever spent! It's the same server you are reading this website from right now! It runs an Intel Xeon E3-1220 V2 with 32 GB of DDR3 RAM, and most importantly for this project, it has 6 drive bays! Running RAID 5 with the 1 TB drives the server came with (I told you I got a good deal) gives me 5 TB of usable space with one drive of redundancy. goesproc (the software that turns LRIT files into images) hardly takes any processing power to run, which lets me do a lot more with the server than just GOES.</p>
                 <br>
                 <div class="flex justify-center">
                     <div class="max-w-2xl">
                         <div class="image-container">
-                            <img src="../img/GOES-Hermes-drivebay-compressed.jpg" alt="Hermes server drive bays" class="w-full object-contain">
+                            <img src="../img/web/GOES-Hermes-drivebay-compressed.webp" alt="Hermes server drive bays" class="w-full object-contain" width="1200" height="1600" loading="lazy" decoding="async">
                             <div class="image-caption">Hermes server with 6 drive bays configured in RAID 5</div>
                         </div>
                     </div>
